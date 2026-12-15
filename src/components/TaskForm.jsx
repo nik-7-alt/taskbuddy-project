@@ -1,6 +1,6 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 
-export default function TaskForm({ addTask }) {
+function TaskForm({ addTask }) {
   const [task, setTask] = useState("");
   const [priority, setPriority] = useState("Medium");
   const [category, setCategory] = useState("General");
@@ -30,24 +30,24 @@ export default function TaskForm({ addTask }) {
           value={task}
           onChange={(e) => setTask(e.target.value)}
         />
-        <span>
-          <button type="submit">Add Task</button>
-        </span>
+        <button type="submit">Add Task</button>
       </div>
 
       <div id="btns">
         <select
           value={priority}
           onChange={(e) => setPriority(e.target.value)}
+          aria-label="Priority"
         >
-          <option value="High">High Priority</option>
-          <option value="Medium">Medium Priority</option>
-          <option value="Low">Low Priority</option>
+          <option value="High">High</option>
+          <option value="Medium">Medium</option>
+          <option value="Low">Low</option>
         </select>
 
         <select
           value={category}
           onChange={(e) => setCategory(e.target.value)}
+          aria-label="Category"
         >
           <option value="General">General</option>
           <option value="Work">Work</option>
@@ -57,3 +57,5 @@ export default function TaskForm({ addTask }) {
     </form>
   );
 }
+
+export default TaskForm;

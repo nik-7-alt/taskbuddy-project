@@ -1,13 +1,13 @@
-export default function ProgressTracker({ tasks }) {
-  const completedTasks = tasks.filter((t) => t.completed).length;
-  const totalTasks = tasks.length;
+﻿function ProgressTracker({ tasks }) {
+  const completedTask = tasks.filter((t) => t.completed).length;
+  const totalTask = tasks.length;
   const percentage =
-    totalTasks === 0 ? 0 : (completedTasks / totalTasks) * 100;
+    totalTask === 0 ? 0 : Math.round((completedTask / totalTask) * 100);
 
   return (
     <div className="progress-tracker">
       <p>
-        {completedTasks} of {totalTasks} tasks completed
+        {completedTask} of {totalTask} tasks completed
       </p>
       <div className="progress-bar">
         <div
@@ -18,3 +18,5 @@ export default function ProgressTracker({ tasks }) {
     </div>
   );
 }
+
+export default ProgressTracker;
